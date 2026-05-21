@@ -22,66 +22,67 @@
   </style>
 </head>
 
-<div class="wrapper">
-  <ul class="location">
-    <li data-lat="37.5175066" data-lng="127.0473753">강남구청</li>
-    <li data-lat="37.5323264" data-lng="126.9907031">용산구청</li>
-    <li data-lat="37.6540782" data-lng="127.0566045">노원구청</li>
-  </ul>
-  <div id="map" class="map"></div>
-</div>
+<body>
+  <div class="wrapper">
+    <ul class="location">
+      <li data-lat="37.5175066" data-lng="127.0473753">강남구청</li>
+      <li data-lat="37.5323264" data-lng="126.9907031">용산구청</li>
+      <li data-lat="37.6540782" data-lng="127.0566045">노원구청</li>
+    </ul>
+    <div id="map" class="map"></div>
+  </div>
 
 
 
-<script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=ce6ebf86a489d535fc6373a00a28121c"></script>
-<script>
-  const locations = document.querySelectorAll('.location li');
-  /*
-    메뉴를 클릭하면 할일
-    변수명 lat, lng, title에 클릭한 그 요소의 값을 할당
-    함수 myMap 실행
-  */
-  locations.forEach(location => {
-    location.addEventListener('click', () => {
-      // let lat = location.getAttribute('data-lat');
-      let lat = location.dataset.lat;
-      let lng = location.dataset.lng;
-      let title = location.innerText;
-      myMap(lat, lng, title);
+  <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=ce6ebf86a489d535fc6373a00a28121c"></script>
+  <script>
+    const locations = document.querySelectorAll('.location li');
+    /*
+      메뉴를 클릭하면 할일
+      변수명 lat, lng, title에 클릭한 그 요소의 값을 할당
+      함수 myMap 실행
+    */
+    locations.forEach(location => {
+      location.addEventListener('click', () => {
+        // let lat = location.getAttribute('data-lat');
+        let lat = location.dataset.lat;
+        let lng = location.dataset.lng;
+        let title = location.innerText;
+        myMap(lat, lng, title);
+      });
     });
-  });
 
 
-  function myMap(lat, lng, title) {
-    var mapContainer = document.getElementById('map'), // 지도를 표시할 div 
-      mapOption = {
-        center: new kakao.maps.LatLng(lat, lng), // 지도의 중심좌표
-        level: 5 // 지도의 확대 레벨
-      };
+    function myMap(lat, lng, title) {
+      var mapContainer = document.getElementById('map'), // 지도를 표시할 div 
+        mapOption = {
+          center: new kakao.maps.LatLng(lat, lng), // 지도의 중심좌표
+          level: 5 // 지도의 확대 레벨
+        };
 
-    // 지도를 표시할 div와  지도 옵션으로  지도를 생성합니다
-    var map = new kakao.maps.Map(mapContainer, mapOption);
-    var iwContent = `
+      // 지도를 표시할 div와  지도 옵션으로  지도를 생성합니다
+      var map = new kakao.maps.Map(mapContainer, mapOption);
+      var iwContent = `
         <div class="infoWindow">
           <h2>${title}</h2>
         </div>`,
 
 
-      // 인포윈도우에 표출될 내용으로 HTML 문자열이나 document element가 가능합니다
-      iwPosition = new kakao.maps.LatLng(lat, lng), //인포윈도우 표시 위치입니다
-      iwRemoveable = true; // removeable 속성을 ture 로 설정하면 인포윈도우를 닫을 수 있는 x버튼이 표시됩니다
+        // 인포윈도우에 표출될 내용으로 HTML 문자열이나 document element가 가능합니다
+        iwPosition = new kakao.maps.LatLng(lat, lng), //인포윈도우 표시 위치입니다
+        iwRemoveable = true; // removeable 속성을 ture 로 설정하면 인포윈도우를 닫을 수 있는 x버튼이 표시됩니다
 
-    // 인포윈도우를 생성하고 지도에 표시합니다
-    var infowindow = new kakao.maps.InfoWindow({
-      map: map, // 인포윈도우가 표시될 지도
-      position: iwPosition,
-      content: iwContent,
-      removable: iwRemoveable
-    });
-  }
+      // 인포윈도우를 생성하고 지도에 표시합니다
+      var infowindow = new kakao.maps.InfoWindow({
+        map: map, // 인포윈도우가 표시될 지도
+        position: iwPosition,
+        content: iwContent,
+        removable: iwRemoveable
+      });
+    }
 
-  myMap(37.5175066, 127.0473753, "강남구청")
-</script>
+    myMap(37.5175066, 127.0473753, "강남구청")
+  </script>
 </body>
 
 </html>
